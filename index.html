@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Régua da releitura</title>
+<meta name="description" content="Avisos de custo para conversas longas no Claude Code. Escolha os itens e cole o pedido no Claude Code: ele instala tudo na sua máquina.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#1a1a1a,#f2f2f0);--sub:light-dark(#555,#b5b5b0);--am:#FFCC00;--gr:#1A1A1A;--lar:#FF5722;--lin:light-dark(#e4e4e0,#2c2c2a);--pl:light-dark(#f4f4f1,#1e1e1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:300;line-height:1.05;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px)}h1 b,h2 b{font-weight:700}
+h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:20px;font-weight:600;line-height:1.2;margin:0}
+p{max-width:70ch;margin:.4em 0}
+.hero{background:var(--am);color:var(--gr)}
+.hero p{font-size:18px}
+.regua{margin:28px 0 8px}
+.seg{display:flex;height:84px;border:2px solid var(--gr)}
+.seg div{position:relative;display:flex;flex-direction:column;justify-content:center;padding:0 14px;border-right:2px solid var(--gr);background-image:repeating-linear-gradient(90deg,transparent 0 calc(100%/var(--t) - 1px),rgba(26,26,26,.35) calc(100%/var(--t) - 1px) calc(100%/var(--t)))}
+.seg div:last-child{border-right:0}
+.seg strong{position:relative;font-size:clamp(20px,3vw,32px);line-height:1;font-weight:700}
+.seg span{position:relative;font-size:14px}
+.base{position:absolute;left:0;top:0;bottom:0;width:29.2%;background:rgba(26,26,26,.18);border-right:2px dashed var(--gr)}
+.esc{position:relative;height:22px;font-size:13px;margin-top:4px}.esc span{position:absolute;top:0;white-space:nowrap}
+.leg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px;font-size:15px}
+.leg b{display:block;font-size:17px}
+@media(max-width:700px){.esc span:first-child{display:none}.leg{grid-template-columns:minmax(0,1fr)}.seg{height:64px}.seg span{display:none}}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:18px}
+@media(max-width:820px){.tres{grid-template-columns:minmax(0,1fr)}}
+.tres strong{display:block;font-size:clamp(34px,4.4vw,48px);font-weight:700;line-height:1;margin-bottom:6px}
+.tres strong.l{color:var(--lar)}
+.nota{font-size:14px;color:var(--sub)}
+.cx{background:var(--pl)}
+.lim{display:flex;flex-wrap:wrap;gap:18px;align-items:end;margin:18px 0 6px}
+.lim label{display:grid;gap:4px;font-size:15px}
+input[type=number]{font:inherit;font-size:16px;width:9em;min-height:44px;padding:0 10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
+.itens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+@media(max-width:820px){.itens{grid-template-columns:minmax(0,1fr)}}
+.item{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;background:var(--bg);padding:18px;border-top:4px solid var(--lin);cursor:pointer}
+.item:has(input:checked){border-top-color:var(--ink)}
+.item input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--lar);cursor:pointer}
+.item p{font-size:15px;margin:.3em 0 0}
+.item .tag{font-size:13px;color:var(--sub);margin-top:6px}
+.fim{background:var(--gr);color:#f2f2f0}
+.fim .nota{color:#b5b5b0}
+.passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:18px 0 22px;padding:0;list-style:none}
+@media(max-width:820px){.passos{grid-template-columns:minmax(0,1fr)}}
+.passos li{border-top:2px solid var(--am);padding-top:10px;max-width:none}
+.passos b{display:block;font-size:18px}
+.cmd{background:#000;color:#f2f2f0;border:1px solid #2c2c2a;padding:16px;font:14px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:340px;overflow:auto;margin:8px 0}
+.bt{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bt button{font:inherit;font-size:16px;font-weight:600;min-height:48px;padding:0 20px;border:0;background:var(--am);color:var(--gr);cursor:pointer}
+.bt button.s{background:transparent;color:#f2f2f0;border:2px solid #f2f2f0;font-weight:400}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--lar);outline-offset:2px}
+#ok{font-size:14px;color:var(--am)}
+details{margin-top:14px;border-top:1px solid #2c2c2a;padding-top:10px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.dois{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+@media(max-width:820px){.dois{grid-template-columns:minmax(0,1fr)}}
+ul{padding-left:1.1em;margin:.4em 0}li{margin:.3em 0;max-width:72ch}
+a{color:inherit}
+footer{font-size:14px;color:var(--sub)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<section class="band hero">
+ <div class="in">
+  <h1>Sua conversa no Claude Code <b>fica mais cara</b> a cada resposta. Esta régua <b>avisa quando</b>.</h1>
+  <p>O Claude relê a conversa inteira antes de cada resposta: as instruções, os arquivos abertos, tudo o que já foi dito. Conversa longa custa mais por resposta, e a conta cresce sem dar sinal. Aqui você escolhe os avisos e os ajustes que quer, e no fim recebe um pedido para colar no Claude Code, que instala tudo.</p>
+  <div class="regua" aria-label="Régua de tamanho de conversa">
+   <div class="seg">
+    <div style="flex:250;--t:5;background-color:rgba(255,255,255,.55)"><i class="base"></i><strong>US$ 0,12</strong><span>por resposta</span></div>
+    <div style="flex:150;--t:3;background-color:rgba(26,26,26,.12)"><strong>US$ 0,15</strong><span>por resposta</span></div>
+    <div style="flex:150;--t:3;background-color:var(--lar)"><strong>US$ 0,33</strong><span>por resposta</span></div>
+   </div>
+   <div class="esc"><span style="left:0">0</span><span style="left:13.3%;transform:translateX(-50%)">~70 mil, a base</span><span style="left:45.45%;transform:translateX(-50%)">250 mil</span><span style="left:72.7%;transform:translateX(-50%)">400 mil</span><span style="right:0">550 mil +</span></div>
+  </div>
+  <div class="leg">
+   <div><b>Calma, até 250 mil tokens</b>o custo por resposta fica estável</div>
+   <div><b>Atenção, de 250 a 400 mil</b>hora de pensar numa conversa nova</div>
+   <div><b>Cara, acima de 400 mil</b>cada resposta custa quase 3 vezes mais</div>
+  </div>
+  <p class="nota" style="color:#3a3a3a">Valores de API medidos em 32.932 respostas reais de um estúdio de design, em 19 dias entre o fim de novembro e meados de dezembro de 2026. Na assinatura, o mesmo peso aparece como limite de uso que acaba mais cedo.</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in">
+  <h2>Três coisas que <b>a régua mostra</b></h2>
+  <div class="tres">
+   <div><strong>~70 mil</strong><p>tokens relidos antes da sua primeira palavra: instruções do Claude Code, ferramentas, conectores, memória e arquivos de instrução. Cada conector ligado aumenta essa base.</p></div>
+   <div><strong class="l">42%</strong><p>do valor foi gravação de cache, mais que a releitura. O cache vence depois de 1 hora parada e a conversa inteira é gravada de novo pelo dobro do preço de entrada. Voltar a uma conversa grande no dia seguinte é a resposta mais cara que existe.</p></div>
+   <div><strong>1 em 6</strong><p>leituras de arquivo repetiam um arquivo que já estava na conversa e não tinha mudado. Ele fica no contexto e é relido em todas as respostas seguintes.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band cx">
+ <div class="in">
+  <h2>Escolha o que <b>instalar</b></h2>
+  <p>Os dois primeiros já vêm marcados: são os que mais ajudam e não mudam o jeito como você trabalha. Nada é instalado sem você ver o plano e dar ok.</p>
+  <div class="lim">
+   <label for="amarelo">Faixa amarela a partir de (mil tokens)<input type="number" id="amarelo" min="20" max="900" step="10" value="250"></label>
+   <label for="vermelho">Faixa vermelha a partir de (mil tokens)<input type="number" id="vermelho" min="30" max="1000" step="10" value="400"></label>
+   <span class="nota">Se o seu modelo tiver janela de 200 mil, a instalação ajusta para 60% e 80% da janela.</span>
+  </div>
+  <div class="itens" id="itens"></div>
+ </div>
+</section>
+
+<section class="band fim">
+ <div class="in">
+  <h2>Seu <b>pedido de instalação</b></h2>
+  <ol class="passos">
+   <li><b>1. Copie</b>O pedido já tem os itens que você marcou.</li>
+   <li><b>2. Cole onde você usa o Claude Code</b>Extensão do VS Code ou do Cursor e aba Code do app Claude desktop: "Copiar o pedido", numa conversa nova. Terminal com o comando <code>claude</code>: "Copiar a linha do terminal". No chat comum do Claude não instala.</li>
+   <li><b>3. Confira e dê ok</b>O Claude Code faz backup, mostra o plano e pede licença antes de gravar cada arquivo.</li>
+  </ol>
+  <div class="bt"><button id="cp2">Copiar o pedido</button><button class="s" id="cp1">Copiar a linha do terminal</button><span id="ok" role="status"></span></div>
+  <p class="nota">Leia antes de colar: é tudo o que o pedido faz. Nada é baixado da internet.</p>
+  <pre class="cmd" id="cmd"></pre>
+  <p class="nota">Basta instalar uma vez por computador: o terminal, a extensão do VS Code e a aba Code do desktop usam a mesma configuração (<code>~/.claude</code>). Não vale para sessões na nuvem nem para o claude.ai no navegador.</p>
+  <details>
+   <summary>Como desfazer</summary>
+   <ul>
+    <li>Peça ao Claude Code: "desinstale a Régua da releitura". As instruções ficam gravadas em <code>~/.claude/regua/LEIA-ME.md</code>.</li>
+    <li>Ou à mão: copie de volta o <code>settings.json</code> guardado em <code>~/.claude/backup-regua-</code> com a data da instalação e apague a pasta <code>~/.claude/regua</code>.</li>
+   </ul>
+  </details>
+  <details>
+   <summary>O que fica no seu computador</summary>
+   <ul>
+    <li>Scripts pequenos em <code>~/.claude/regua</code>, que leem os registros de conversa que o próprio Claude Code já guarda na sua máquina.</li>
+    <li>Nenhum dado sai do seu computador. Nada aqui envia informação para este site ou para outra pessoa.</li>
+    <li>A instalação é uma conversa curta, feita uma vez. No nosso teste, com os três itens que já vêm marcados, ela equivaleu a cerca de US$ 1,60 em valor de API. Na assinatura, isso sai do seu limite de uso, não da fatura.</li>
+   </ul>
+  </details>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in">
+  <footer>Material do estúdio Demétrius Braga, dezembro de 2026. Código aberto (licença MIT): <a href="https://github.com/demetriusbraga10/regua-da-releitura">github.com/demetriusbraga10/regua-da-releitura</a>. Preços de API de novembro de 2026: Opus 5.5 US$ 4 / 20 e Fable 5.2 US$ 8 / 40 por milhão de tokens (entrada / saída); leitura do cache US$ 0,20.</footer>
+ </div>
+</section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const I=[
+ {id:"medir",on:1,t:"Minha régua",d:"Mede os seus últimos 30 dias, só lendo: em que faixa ficam suas respostas, quanto foi gravação de cache, quanto custaram as retomadas depois de 1 hora e quais arquivos você relê.",tag:"só leitura · recomendado",
+  p:"MINHA REGUA: crie um script regua_medir, que só lê, e rode para os últimos 30 dias. Ele deve mostrar: número de conversas e de respostas; o valor equivalente na API (preços por milhão de tokens, entrada e saída: Opus 5.5 4 e 20, Fable 5.2 8 e 40, Sonnet 5.5 2 e 10, Haiku 5.5 0,10 e 0,50; leitura de cache 0,20 para Opus e Fable, 0,10 para Sonnet, 0,01 para Haiku; gravação de cache 2 vezes a entrada para 1 h e 1,25 vez para 5 min, pelo campo usage.cache_creation); a divisão do valor entre releitura, gravação de cache e saída; respostas e custo médio em cada faixa; quantas vezes o cache foi regravado no meio da conversa (mais de 30 mil tokens gravados depois da primeira resposta), separando as que vieram depois de pausa de mais de 1 h; e os 10 arquivos mais lidos de novo na mesma conversa. Mostre o resultado numa tabela curta."},
+ {id:"aviso",on:1,t:"Aviso por faixa",d:"Quando a conversa entra na faixa amarela e na vermelha, aparece um aviso na tela. Na vermelha, o Claude também oferece um resumo de passagem para você continuar numa conversa nova.",tag:"recomendado",
+  p:"AVISO POR FAIXA: um hook Stop que lê o transcript_path recebido, pega o tamanho da última resposta e, na primeira vez que a conversa entra em cada faixa, devolve um systemMessage: na amarela, Régua: esta conversa chegou a X mil tokens, e cada resposta relê tudo isso; na vermelha, Régua: X mil tokens, cada resposta já custa quase 3 vezes mais, vale abrir uma conversa nova com um resumo de passagem. E um hook UserPromptSubmit que, na faixa vermelha, a cada 15 mensagens, acrescenta ao contexto: a conversa está com X mil tokens; em uma linha, no começo da resposta, ofereça escrever um resumo de passagem para continuar numa conversa nova. Guarde o estado de cada sessão em ~/.claude/regua/estado/."},
+ {id:"trava",on:0,t:"Trava de retomada cara",d:"Se você volta a uma conversa grande depois de mais de 1 hora, a mensagem é segurada uma vez com o aviso do custo. Enviando de novo, ela passa. Copie antes de enviar se a mensagem for longa.",tag:"segura uma mensagem",
+  p:"TRAVA DE RETOMADA: no hook UserPromptSubmit, se a última resposta da conversa tem mais de 60 min e o tamanho está na faixa amarela ou acima, bloqueie uma vez (decision block) com o motivo: esta conversa ficou parada X min e tem Y mil tokens; retomar aqui grava tudo de novo no cache, pelo dobro do preço de entrada; envie de novo para seguir, ou abra uma conversa nova com um resumo. Um novo envio em até 10 min passa direto."},
+ {id:"repetir",on:0,t:"Leitura sem repetição",d:"Antes de abrir um arquivo, confere se ele já foi lido nesta conversa e não mudou desde então. Se foi, o Claude é lembrado de que ele já está no contexto. Na segunda tentativa, abre normalmente.",tag:"avisa o Claude, não você",
+  p:"LEITURA SEM REPETICAO: um hook PreToolUse para a ferramenta Read. Se o mesmo file_path já foi lido inteiro nesta conversa depois da última compactação e o arquivo não mudou desde essa leitura, negue uma vez (permissionDecision deny) com o motivo: este arquivo já está na conversa e não mudou; use o que já foi lido ou leia só o trecho necessário. A segunda tentativa no mesmo arquivo passa."},
+ {id:"base",on:0,t:"Raio-x da base",d:"Lista o que entra em toda conversa nova (arquivos de instrução, memória, conectores, skills) com o peso de cada um, e propõe cortes. Não muda nada sem o seu ok, item por item.",tag:"só leitura",
+  p:"RAIO-X DA BASE: só leitura. Liste o que entra em toda conversa nova (CLAUDE.md global e do projeto, índice de memória, skills, servidores MCP e conectores, saída de hooks de início) com o tamanho aproximado em tokens de cada um, e proponha cortes. Não mude nada disso sem meu ok, item por item."},
+ {id:"sub",on:0,t:"Subagentes de leitura mais leves",d:"Os subagentes que só leem e resumem passam para o Sonnet, pela metade do preço do Opus. Troca um pouco de profundidade por custo.",tag:"pede seu ok antes",
+  p:"SUBAGENTES DE LEITURA: veja na documentação do Claude Code desta versão como definir o modelo dos subagentes. Proponha deixar no Sonnet 5.5 os que só leem e resumem, mostre quais seriam e aplique só com meu ok. Se não houver jeito suportado, diga e pule."},
+ {id:"cmd",on:1,t:"Comando /regua",d:"Um comando para ver a sua régua quando quiser, dentro de qualquer conversa. Inclui a medição.",tag:"inclui a Minha régua",
+  p:"COMANDO /regua: crie uma skill de usuário chamada regua que roda o regua_medir (crie o script, se ainda não existir) e mostra o resultado."}
+];
+$('itens').innerHTML=I.map(x=>`<label class="item" for="i-${x.id}"><input type="checkbox" id="i-${x.id}"${x.on?' checked':''}><span><h3>${x.t}</h3><p>${x.d}</p><span class="tag">${x.tag}</span></span></label>`).join('');
+const limpa=s=>s.replace(/'/g,'’').replace(/"/g,'”').replace(/%/g,' por cento').replace(/[&|<>^`$]/g,' ');
+const pedido=()=>{
+ const a=Math.max(20,+$('amarelo').value||250),v=Math.max(a+10,+$('vermelho').value||400);
+ const sel=I.filter(x=>$('i-'+x.id).checked);
+ if(!sel.length)return '';
+ return limpa(`Quero instalar a Régua da releitura no meu Claude Code. Fale comigo em português do Brasil. Antes de mudar qualquer coisa: faça backup de ~/.claude/settings.json e de cada arquivo que for alterar em ~/.claude/backup-regua-AAAA-MM-DD/; me mostre o plano em poucas linhas e espere meu ok; trabalhe só com arquivos locais, sem baixar nada da internet. Grave os scripts em ~/.claude/regua/ na linguagem que esta máquina já tiver (Python 3, se existir; senão Node; senão PowerShell no Windows) e use caminhos absolutos nos hooks. Base da conta: nos registros ~/.claude/projects/**/*.jsonl, subpastas de subagentes incluídas, cada linha type assistant com message.usage é uma resposta (conte cada message.id uma vez); tamanho da conversa = input_tokens + cache_read_input_tokens + cache_creation_input_tokens. Faixas: amarela a partir de ${a} mil tokens, vermelha a partir de ${v} mil; se o modelo em uso tiver janela de 200 mil, use 60% e 80% da janela. Itens escolhidos: ${sel.map((x,i)=>`(${i+1}) ${x.p}`).join(' ')} No fim, teste cada hook com uma entrada de exemplo, grave ~/.claude/regua/LEIA-ME.md com o que foi instalado e como desfazer, e me diga em poucas linhas o que ficou ligado.`);
+};
+const linha=()=>{const p=pedido();return p?`claude '${p}'`:''};
+const atualiza=()=>{const l=pedido();$('cmd').textContent=l||'Marque pelo menos um item.';$('cp1').disabled=$('cp2').disabled=!l;$('ok').textContent=''};
+document.addEventListener('input',atualiza);document.addEventListener('change',atualiza);
+const copia=async(t,msg)=>{try{await navigator.clipboard.writeText(t);$('ok').textContent=msg}catch(e){const r=document.createRange();r.selectNodeContents($('cmd'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('ok').textContent='Não consegui copiar sozinho: o texto está selecionado, use Ctrl+C.'}};
+$('cp1').addEventListener('click',()=>copia(linha(),'Linha copiada. Agora cole no terminal.'));
+$('cp2').addEventListener('click',()=>copia(pedido(),'Pedido copiado. Cole numa conversa nova do Claude Code.'));atualiza();
+}
+</script>
+</body>
+</html>
