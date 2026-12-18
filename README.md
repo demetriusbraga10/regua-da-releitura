@@ -63,6 +63,20 @@ O texto completo do pedido está em [PEDIDO.md](PEDIDO.md), para você ler antes
 6. A instalação é uma conversa curta, feita uma vez. No teste, com Minha régua, Aviso por faixa e /regua, ela equivaleu a cerca de US$ 1,60 em valor de API. Na assinatura, isso sai do limite de uso.
 7. **Um assunto, uma fila de conversas.** Quando a conversa ficar longa, continue numa nova com o mesmo título e o próximo número (Assunto 01, Assunto 02...), no mesmo grupo da anterior. O resumo de passagem leva o que importa, a conversa nova começa leve e o histórico do assunto fica em ordem. O `/continuar` faz isso por você.
 
+## Ferramentas parentes
+
+A régua não é a única forma de olhar o gasto do Claude Code. Se você só precisa de uma parte, estas ferramentas fazem bem o pedaço delas e convivem com a régua:
+
+| Ferramenta | O que faz | Em relação à régua |
+|---|---|---|
+| [ccusage](https://www.npmjs.com/package/ccusage) | Relatórios de uso e custo por dia, mês e conversa, a partir dos mesmos registros locais. | Mais madura para medir. Não avisa durante a conversa. |
+| [Claude Code Usage Monitor](https://github.com/Maciek-roboblog/Claude-Code-Usage-Monitor) | Acompanha o consumo ao vivo, no terminal. | Olha o total; a régua olha o tamanho de cada conversa. |
+| [ccstatusline](https://github.com/sirmalloc/ccstatusline) | Mostra na barra de status quanto da janela de contexto já foi usado. | Mostra o número o tempo todo; a régua avisa só nas faixas e fala em custo. |
+| [claude-session-budget](https://pypi.org/project/claude-session-budget/) | Pausa as ferramentas perto do limite de 5 horas da assinatura. | Controla o gasto total; a régua controla o peso de cada conversa. |
+| [claude-handoff](https://github.com/392fyc/claude-handoff) | Comando `/handoff` para passar o trabalho a uma sessão nova. | Parente do `/continuar`, que soma o título em sequência e o mesmo grupo. |
+
+O que não achamos nelas, num levantamento de dezembro de 2026: aviso por faixa pensado no custo da releitura, trava para retomada depois de 1 hora parada, leitura de arquivo sem repetição e instalação por um pedido em texto, sem baixar nada.
+
 ## Privacidade
 
 Nada sai do seu computador. Os scripts ficam em `~/.claude/regua/` e só leem os registros de conversa que o próprio Claude Code já guarda na sua máquina (`~/.claude/projects`). A página não coleta nem envia nada: ela só monta o texto do pedido no seu navegador.
